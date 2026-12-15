@@ -2,7 +2,7 @@
 
 Bring the agent skills built into Xcode to **Codex**, **Claude Code**, or any agent that reads `SKILL.md` files. Install just the skills you use, then check what changed after each Xcode update.
 
-**Xcode 27.3** · [15 skills and example prompts](#skill-catalog) · [4 new since 27.2](CHANGELOG.md#xcode-273) · [Compare versions](#compare-versions)
+**Xcode 27.3** · [Browse all 15 skills](skills/) · [Example prompts](#skill-catalog) · [4 new since 27.2](CHANGELOG.md#xcode-273) · [Compare versions](#compare-versions)
 
 ## Quick start
 
@@ -14,9 +14,9 @@ cd xcode-agent-skills
 ./xcode-skills --to ~/.agents/skills
 ```
 
-For Claude Code, use `./xcode-skills --to ~/.claude/skills` instead. To inspect the files first, run `./xcode-skills` with no arguments. It puts a copy in this checkout’s ignored `skills/` directory.
+For Claude Code, use `./xcode-skills --to ~/.claude/skills` instead. To inspect a skill before installing it, follow its name in the [catalog](#skill-catalog).
 
-The installer runs [Apple’s export command](https://developer.apple.com/documentation/xcode/extending-and-customizing-agents) on your Mac and copies each skill with its references and scripts. Your selected Xcode determines which skills you get. The repository contains the installer, catalog and version fingerprints. Apple’s files stay on your Mac.
+The installer runs [Apple’s export command](https://developer.apple.com/documentation/xcode/extending-and-customizing-agents) on your Mac and copies each skill with its references and scripts. Your selected Xcode determines which skills you get. The [skills directory](skills/) contains the Xcode 27.3 export for browsing on GitHub. Running the installer without arguments targets this directory. Use `--to` to choose a separate destination.
 
 ### Start with one skill
 
@@ -36,31 +36,31 @@ Each row pairs the exact skill name with a prompt you can adapt to your project.
 
 | Skill | Try asking |
 | --- | --- |
-| `swiftui-specialist` | Why does the selected row lose its state when I sort this list? |
-| `swiftui-whats-new-27` | Can I replace this custom drag-to-reorder implementation with a native API and keep support for older systems? |
-| `app-resizability` | Find assumptions about screen width that break when I resize this window. |
-| `building-document-based-swiftui-applications` | Trace how an edit reaches disk and identify where autosave could lose a change. |
-| `macos-touch-gestures` **New** | Make the actions in this hover menu accessible by touch without changing mouse behavior. |
+| [`swiftui-specialist`](skills/swiftui-specialist/SKILL.md) | Why does the selected row lose its state when I sort this list? |
+| [`swiftui-whats-new-27`](skills/swiftui-whats-new-27/SKILL.md) | Can I replace this custom drag-to-reorder implementation with a native API and keep support for older systems? |
+| [`app-resizability`](skills/app-resizability/SKILL.md) | Find assumptions about screen width that break when I resize this window. |
+| [`building-document-based-swiftui-applications`](skills/building-document-based-swiftui-applications/SKILL.md) | Trace how an edit reaches disk and identify where autosave could lose a change. |
+| [`macos-touch-gestures`](skills/macos-touch-gestures/SKILL.md) **New** | Make the actions in this hover menu accessible by touch without changing mouse behavior. |
 
 ### Foundation Models, App Intents and Siri
 
 | Skill | Try asking |
 | --- | --- |
-| `foundation-models-specialist` **New** | Turn a shopping note into a typed list with quantities. Handle unavailable models and missing quantities. |
-| `app-intents-specialist` | Let people choose one of their saved lists and add an item from Shortcuts. |
-| `app-intents-whats-new-27` | Review this intent’s launch behavior and plan a migration from `openAppWhenRun`. |
-| `siri-app-integration` **New** | Which parts of my existing App Intent would Siri need to create a reminder in a named list? |
-| `siri-evaluations` **New** | Write an evaluation that distinguishes adding an item to a list from creating a new list. |
+| [`foundation-models-specialist`](skills/foundation-models-specialist/SKILL.md) **New** | Turn a shopping note into a typed list with quantities. Handle unavailable models and missing quantities. |
+| [`app-intents-specialist`](skills/app-intents-specialist/SKILL.md) | Let people choose one of their saved lists and add an item from Shortcuts. |
+| [`app-intents-whats-new-27`](skills/app-intents-whats-new-27/SKILL.md) | Review this intent’s launch behavior and plan a migration from `openAppWhenRun`. |
+| [`siri-app-integration`](skills/siri-app-integration/SKILL.md) **New** | Which parts of my existing App Intent would Siri need to create a reminder in a named list? |
+| [`siri-evaluations`](skills/siri-evaluations/SKILL.md) **New** | Write an evaluation that distinguishes adding an item to a list from creating a new list. |
 
 ### Testing, performance and safety
 
 | Skill | Try asking |
 | --- | --- |
-| `modernize-tests` | Migrate these assertions to Swift Testing while preserving which failures stop the test. |
-| `device-interaction` | Reproduce the clipped footer in the simulator at the largest text size and capture a screenshot. |
-| `xctrace` | Identify the busiest main-thread stack in this trace and explain how to verify a fix. |
-| `audit-xcode-security-settings` | Compare the effective hardening settings in Debug and Release. Report differences before changing the project. |
-| `adopt-c-bounds-safety` | Check whether this C buffer’s length is measured in bytes or elements before annotating it. |
+| [`modernize-tests`](skills/modernize-tests/SKILL.md) | Migrate these assertions to Swift Testing while preserving which failures stop the test. |
+| [`device-interaction`](skills/device-interaction/SKILL.md) | Reproduce the clipped footer in the simulator at the largest text size and capture a screenshot. |
+| [`xctrace`](skills/xctrace/SKILL.md) | Identify the busiest main-thread stack in this trace and explain how to verify a fix. |
+| [`audit-xcode-security-settings`](skills/audit-xcode-security-settings/SKILL.md) | Compare the effective hardening settings in Debug and Release. Report differences before changing the project. |
+| [`adopt-c-bounds-safety`](skills/adopt-c-bounds-safety/SKILL.md) | Check whether this C buffer’s length is measured in bytes or elements before annotating it. |
 
 Some prompts require a simulator, a connected device, a trace file or agent access to Xcode tools. Installing a skill provides guidance. It does not configure those tools or grant permissions.
 

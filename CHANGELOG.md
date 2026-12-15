@@ -46,4 +46,4 @@ The following skills changed how they describe when to use them. Their instructi
 
 Each [snapshot](versions/) records the Xcode version, build, skill names and two SHA-256 fingerprints per skill. One covers the top-level metadata fields in sorted order. Xcode can emit those fields in a different order each time. The other covers the instructions below the header and the relative paths and contents of every supporting file. File dates and permissions do not affect either fingerprint.
 
-To inspect a new build, run `./xcode-skills --snapshot`. Save its JSON output as `versions/<version>.json` to compare it with a recorded version. Review the build number and the diff before committing the snapshot. Keep the exported Apple files local.
+To inspect a new build, run `./xcode-skills --snapshot`. Save its JSON output as `versions/<version>.json` to compare it with a recorded version. Review the build number and the diff before committing the snapshot. Verify the files under `skills/` against the snapshot before publishing.
