@@ -1,0 +1,50 @@
+{
+  "xcode": "27.2",
+  "build": "27B52",
+  "skills": {
+    "adopt-c-bounds-safety": {
+      "metadata": "faac1c2c2c3145d9baa8ab30b45cdf0482b44a3c0b5703e75c451707fc2226cb",
+      "content": "3dfc78a9d951b0b2ae018fde59fd294a8298790df83d23112bf004c40d06d05a"
+    },
+    "app-intents-specialist": {
+      "metadata": "2858b3ea596be63bf78a811d0d2fbb436f28ddffb86a147692d37009f5bcb3f6",
+      "content": "8edfc98d6d2c3e9f811b59750c1f8688af10dacf368fe1d0ebf7f741092ed2f4"
+    },
+    "app-intents-whats-new-27": {
+      "metadata": "308a781e57c87f7865fac2fc5dc2e989b06459eb2b6183b74bd818a7c8e98da5",
+      "content": "0ee3e2753488a9dfcdcb1cdd293d3db6b4f80eb2c6e112b85f0e19cd488e8cb8"
+    },
+    "app-resizability": {
+      "metadata": "26eca739b70f14ace91fdd6786db73e2eee786b5367df00ab3a3af7e50fe5d26",
+      "content": "fb1eef9cd7d86e4bb276cf8ee5e11aada04e2dc7073f9f95b19651bf9cd7f9fe"
+    },
+    "audit-xcode-security-settings": {
+      "metadata": "88243b267766bd821b624c4d1ed9b75aacde1f99343372eaf0e8648c463095a5",
+      "content": "8de89047c33a8728d07bbb3903071d16817f7e8585700ba4818f7945635276d8"
+    },
+    "building-document-based-swiftui-applications": {
+      "metadata": "fbae37ec80e9bf8018ad2f4afc5846ee49217313256293fa3827639f1de98661",
+      "content": "286c945aa6223deb6e497b44a4d6cf9d94c570350a86fcaf02e54cbd741d90b9"
+    },
+    "device-interaction": {
+      "metadata": "d5499014138a051699ab2b8b4f5a02508b26bd007ed8fbc58cd713c3465fea50",
+      "content": "ff34ec830684d259fa3fe035f1b58b9499b906e29301c2e02fb0ff4dfc9c6a5e"
+    },
+    "modernize-tests": {
+      "metadata": "5ca04a78bedf361f81b11e4fddce74b2379a1b6a85257910c2418b635ad8f1bb",
+      "content": "c9dbf5aef47c115c31dc99b202a0537dd76c197a564383b2bb0f7ce8250d75f9"
+    },
+    "swiftui-specialist": {
+      "metadata": "6638c0f78c323437a9d53155762f65a5a3dbd7ab278480bff783442f9d3741ee",
+      "content": "99fc6901fa6b459719b734cd99964d64e9217ab9e3301f7a45c388e3350a6092"
+    },
+    "swiftui-whats-new-27": {
+      "metadata": "db73d4565673487b10967a181a3189dec8d35a2527335493a152b872e33b04d0",
+      "content": "02ba9cc048776712c42102e445745c7aa7325ce2827e45ec35d544a2e5018b2e"
+    },
+    "xctrace": {
+      "metadata": "df84064019d7690a32ebac5373003623d7e6ae8b4b162130df73623cda2baf6c",
+      "content": "c6f50168d6ee9c685258c8c51978bec12c22cb130c00bd17d4ddf1b429bc3924"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "xcode": "27.3",
+  "build": "27C47",
+  "skills": {
+    "adopt-c-bounds-safety": {
+      "metadata": "9fb2167775fb4073fb7cc1d2092da24e0a56c21451c2aadc5b1da7e09f3a4088",
+      "content": "3dfc78a9d951b0b2ae018fde59fd294a8298790df83d23112bf004c40d06d05a"
+    },
+    "app-intents-specialist": {
+      "metadata": "eab3575dca27b214f57c94dede8376365002b61ef38785b6b34a9199dd2fcd4c",
+      "content": "8edfc98d6d2c3e9f811b59750c1f8688af10dacf368fe1d0ebf7f741092ed2f4"
+    },
+    "app-intents-whats-new-27": {
+      "metadata": "f07ed0e28aadbd8aff4993c5373d2b1bef55c350fb7a09d83d0ebc7f3d5b8e08",
+      "content": "0ee3e2753488a9dfcdcb1cdd293d3db6b4f80eb2c6e112b85f0e19cd488e8cb8"
+    },
+    "app-resizability": {
+      "metadata": "169655e63efaf7baf8a933cc23c8265bf99ad182eb0dee3da1d9d9f0334de4b3",
+      "content": "fb1eef9cd7d86e4bb276cf8ee5e11aada04e2dc7073f9f95b19651bf9cd7f9fe"
+    },
+    "audit-xcode-security-settings": {
+      "metadata": "e41a958737344d9f3c63065383710bde26d4cee89c3221dcae1537c146ab5432",
+      "content": "8de89047c33a8728d07bbb3903071d16817f7e8585700ba4818f7945635276d8"
+    },
+    "building-document-based-swiftui-applications": {
+      "metadata": "73d51aab7ef216031421b2e4592b02b6a36581f433c5efb49611ef13e04ef030",
+      "content": "286c945aa6223deb6e497b44a4d6cf9d94c570350a86fcaf02e54cbd741d90b9"
+    },
+    "device-interaction": {
+      "metadata": "7357a6753d04b4d19bde604a6dd20029fb0681370a05024b07512e1d510f44a7",
+      "content": "3dab77e1f18f453378bb2e8da670367ec9863696747e4ea1f090759c910d522c"
+    },
+    "foundation-models-specialist": {
+      "metadata": "2d3e1ec11d2568a6e0d808bb860bebd59138fc719b7ac02a01dcb96e3d76637e",
+      "content": "8dfb469b29dacf4215decbe9651cbe10abe400652a0abcd8019aeef3d5b0de98"
+    },
+    "macos-touch-gestures": {
+      "metadata": "6075a5caa4c6642519f0f6c1153a2b8f7819a9e9720a5f6532cf7a3f876e1671",
+      "content": "91268616d1713f8fd83e74cb581b32af8f3c0067be96a7603d449fce798a18f0"
+    },
+    "modernize-tests": {
+      "metadata": "d2e30b90f57bfcd26a809195bdda907901227245195c8bd335b8ec661258d226",
+      "content": "4c8718e90f2ef9118c1bfd4a29214818b98fe54ca8658878fef91296f8c9748e"
+    },
+    "siri-app-integration": {
+      "metadata": "db66158d136ee9471a91b68cb3ab0db43a87033b4f93e51ada9e8417d1346071",
+      "content": "e107d165bbf14733a5a57febd33e29612f5068c2adf6bddb70477cdad8f7dfeb"
+    },
+    "siri-evaluations": {
+      "metadata": "f44cc24aa1e7249323a3e247d8119407a278ea00f272d802b313b1a70e080476",
+      "content": "c2653e0b6f47344d36595afcf6a4f179684e339c20743e446f208eef01263d91"
+    },
+    "swiftui-specialist": {
+      "metadata": "14068435e4c4eb3d869031ef2acf2eca03734b5d9a58aed4ef138448b37af087",
+      "content": "99fc6901fa6b459719b734cd99964d64e9217ab9e3301f7a45c388e3350a6092"
+    },
+    "swiftui-whats-new-27": {
+      "metadata": "077b1c624e789683b47727d93b5a7b383c94423503df33b41f0266f7feda8cb6",
+      "content": "02ba9cc048776712c42102e445745c7aa7325ce2827e45ec35d544a2e5018b2e"
+    },
+    "xctrace": {
+      "metadata": "df84064019d7690a32ebac5373003623d7e6ae8b4b162130df73623cda2baf6c",
+      "content": "df1293bd6a7356881aab4dc5528b6d1bfe46bc0d289030f0443533551cf97d78"
+    }
+  }
+}
