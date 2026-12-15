@@ -1,28 +1,38 @@
 # Xcode Agent Skills
 
-Bring the agent skills built into Xcode to **Codex**, **Claude Code**, or any agent that reads `SKILL.md` files. Install just the skills you use, then check what changed after each Xcode update.
+Install Apple’s Xcode agent skills directly from GitHub for **Codex**, **Claude Code**, or any agent that reads `SKILL.md` files. **No Xcode installation required.**
 
 **Xcode 27.3** · [Browse all 15 skills](skills/) · [Example prompts](#skill-catalog) · [4 new since 27.2](CHANGELOG.md#xcode-273) · [Compare versions](#compare-versions)
 
-## Quick start
+## Install from GitHub
 
-On a Mac with Xcode 27.2 or 27.3 and Python 3.9+, run these commands to install all available skills for Codex.
+With Node.js and Git installed, choose your agent below. These commands use the [Skills CLI](https://github.com/vercel-labs/skills) to install all 15 skills globally without prompting. Review the [skill files](skills/) first if you already have copies with the same names.
 
-```sh
-git clone https://github.com/justmarti/xcode-agent-skills.git
-cd xcode-agent-skills
-./xcode-skills --to ~/.agents/skills
-```
-
-For Claude Code, use `./xcode-skills --to ~/.claude/skills` instead. To inspect a skill before installing it, follow its name in the [catalog](#skill-catalog).
-
-The installer runs [Apple’s export command](https://developer.apple.com/documentation/xcode/extending-and-customizing-agents) on your Mac and copies each skill with its references and scripts. Your selected Xcode determines which skills you get. The [skills directory](skills/) contains the Xcode 27.3 export for browsing on GitHub. Running the installer without arguments targets this directory. Use `--to` to choose a separate destination.
-
-### Start with one skill
+### Codex
 
 ```sh
-./xcode-skills --to ~/.agents/skills swiftui-specialist
+npx -y skills add justmarti/xcode-agent-skills -g -a codex --skill '*' -y
 ```
+
+### Claude Code
+
+```sh
+npx -y skills add justmarti/xcode-agent-skills -g -a claude-code --skill '*' -y
+```
+
+### Install one skill
+
+Replace `swiftui-specialist` with any name from the [catalog](#skill-catalog). Use `-a claude-code` for Claude Code.
+
+```sh
+npx -y skills add justmarti/xcode-agent-skills -g -a codex --skill swiftui-specialist -y
+```
+
+### Install manually without Node.js or Git
+
+[Download the ZIP](https://github.com/justmarti/xcode-agent-skills/archive/refs/heads/main.zip), unzip it and open `skills/`. Copy each folder you want, including its references and scripts, into `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code.
+
+### Try it
 
 Try this in a new Codex session in a SwiftUI project.
 
@@ -64,9 +74,13 @@ Each row pairs the exact skill name with a prompt you can adapt to your project.
 
 Some prompts require a simulator, a connected device, a trace file or agent access to Xcode tools. Installing a skill provides guidance. It does not configure those tools or grant permissions.
 
-## After an Xcode update
+## Update from GitHub
 
-Use the same destination you chose at install time.
+Run your install command again to get the current files from GitHub. Back up any local edits first.
+
+## Optional local export from Xcode
+
+If you want the skills bundled with your own Xcode build, clone this repository and run the following commands from its root. This separate workflow uses Python 3.9+ and [Apple’s export command](https://developer.apple.com/documentation/xcode/extending-and-customizing-agents) on a Mac with Xcode 27.2 or 27.3. Use the same destination you chose at install time.
 
 ```sh
 ./xcode-skills --check --to ~/.agents/skills
