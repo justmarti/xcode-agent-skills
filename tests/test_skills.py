@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 
-cli = runpy.run_path(str(Path(__file__).resolve().parents[1] / "xcode-skills"))
+cli = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts" / "xcode-skills"))
 
 
 class SkillsTests(unittest.TestCase):
