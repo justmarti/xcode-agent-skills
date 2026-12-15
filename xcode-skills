@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Compare and install agent skills from the selected copy of Xcode."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+
+ROOT = Path(__file__).resolve().parent
+VERSIONS = ROOT / "versions"
+
+
+def fingerprint(directory):
+    """Hash instructions and resources separately from Xcode's unordered metadata."""
+    skill = directory / "SKILL.md"
+    if skill.is_symlink() or not skill.is_file():
+        raise ValueError(f"Expected a regular SKILL.md in {directory}")
+    document = skill.read_bytes()
+    if not document.startswith(b"---\n") or b"\n---\n" not in document[4:]:
+        raise ValueError(f"Invalid skill header in {directory}")
+    header, body = document[4:].split(b"\n---\n", 1)
+    # Keep indented lines with their field, including multiline descriptions.
+    fields = re.split(rb"\n(?=[a-zA-Z0-9_-]+:)", header)
+    metadata = hashlib.sha256(b"\n".join(sorted(fields)))
+    content = hashlib.sha256()
+    for path in sorted(directory.rglob("*")):
+        if path.is_symlink():
+            raise ValueError(f"Unexpected symlink in {directory}")
+        if path.is_dir():
+            continue
+        if not path.is_file():
+            raise ValueError(f"Unexpected file in {directory}")
+        data = body if path == skill else path.read_bytes()
+        content.update(path.relative_to(directory).as_posix().encode() + b"\0")
+        content.update(hashlib.sha256(data).digest())
+    return {"metadata": metadata.hexdigest(), "content": content.hexdigest()}
+
+
+def inventory(directory):
+    skills = {}
+    for path in sorted(directory.iterdir()):
+        if path.is_symlink() or not path.is_dir() or path.name.startswith("."):
+            continue
+        skills[path.name] = fingerprint(path)
+    if not skills:
+        raise ValueError("No skills exported. Check the selected Xcode installation.")
+    return skills
+
+
+def snapshots():
+    return {path.stem: json.loads(path.read_text())["skills"]
+            for path in VERSIONS.glob("*.json")}
+
+
+def compare(old, new):
+    for name in sorted(old.keys() | new.keys()):
+        if name not in old:
+            yield "added", name
+        elif name not in new:
+            yield "removed", name
+        elif old[name]["content"] != new[name]["content"]:
+            yield "content", name
+        elif old[name]["metadata"] != new[name]["metadata"]:
+            yield "metadata", name
+
+
+def copy_skill(source, target, exists):
+    # Stage on the destination volume so both renames stay on one filesystem.
+    with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
+        staged = Path(tmp) / "new"
+        previous = Path(tmp) / "previous"
+        shutil.copytree(source, staged)
+        if exists:
+            target.rename(previous)
+        try:
+            staged.rename(target)
+        except OSError:
+            if exists:
+                previous.rename(target)
+            raise
+
+
+def install(source, destination, skills, versions, *, check=False, update=False):
+    for name, signature in skills.items():
+        target = destination / name
+        if target.is_symlink() or (target.exists() and not target.is_dir()):
+            print(f"Skipped (path in use)  {name}")
+            continue
+        exists = target.is_dir()
+        if exists:
+            try:
+                current = fingerprint(target)
+            except (OSError, ValueError):
+                print(f"Skipped (unrecognized)  {name}")
+                continue
+            if current == signature:
+                print(f"Current  {name}")
+                continue
+            if not any(version.get(name) == current for version in versions.values()):
+                print(f"Skipped (local changes or unknown version)  {name}")
+                continue
+        if check or (exists and not update):
+            print(f"{'Different' if exists else 'Missing'}  {name}")
+            continue
+        destination.mkdir(parents=True, exist_ok=True)
+        copy_skill(source / name, target, exists)
+        print(f"{'Updated' if exists else 'Installed'}  {name}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--check", action="store_true", help="preview without installing")
+    action.add_argument("--update", action="store_true", help="also replace recognized exports")
+    action.add_argument("--snapshot", action="store_true", help="print a JSON inventory")
+    action.add_argument("--diff", nargs=2, metavar=("OLD", "NEW"), help="compare two recorded versions")
+    parser.add_argument("--to", type=Path, help="destination directory (default: ./skills in this repo)")
+    parser.add_argument("skills", nargs="*", help="skill names (default: all)")
+    args = parser.parse_args()
+    if (args.snapshot or args.diff) and (args.to or args.skills):
+        parser.error("--snapshot and --diff operate on the full catalog")
+    if args.diff:
+        versions = snapshots()
+        if not all(key in versions for key in args.diff):
+            parser.error("Available versions: " + ", ".join(sorted(versions)))
+        for change, name in compare(*(versions[key] for key in args.diff)):
+            print(f"{change:10} {name}")
+        return
+
+    with tempfile.TemporaryDirectory() as tmp:
+        source = Path(tmp) / "export"
+        result = subprocess.run(
+            ["xcrun", "agent", "skills", "export", "--output-dir", str(source)],
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+        )
+        if result.returncode:
+            sys.exit(result.stdout.strip() or "Xcode export failed. Check xcode-select -p.")
+        skills = inventory(source)
+        if args.snapshot:
+            info = subprocess.check_output(["xcodebuild", "-version"], text=True).splitlines()
+            data = {"xcode": info[0].split()[-1], "build": info[1].split()[-1], "skills": skills}
+            print(json.dumps(data, indent=2))
+            return
+        unknown = set(args.skills) - skills.keys()
+        if unknown:
+            parser.error("Unknown skills: " + ", ".join(sorted(unknown)))
+        if args.skills:
+            skills = {name: skills[name] for name in sorted(set(args.skills))}
+        destination = args.to.expanduser() if args.to else ROOT / "skills"
+        print(f"Destination: {destination}")
+        install(source, destination, skills, snapshots(), check=args.check, update=args.update)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        sys.exit(f"xcode-skills: {error}")

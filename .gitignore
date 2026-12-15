@@ -1,0 +1,5 @@
+# Xcode exports stay on this Mac.
+/skills/
+**/SKILL.md
+.DS_Store
+__pycache__/
